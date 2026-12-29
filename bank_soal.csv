@@ -1,0 +1,13 @@
+id_soal,id_dosen,jenis,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,bobot
+1,D01,PG,Fungsi untuk membaca input?,print(),input(),len(),int(),B,10
+3,D01,PG,Struktur perulangan dengan syarat?,for,while,def,if,B,10
+4,D01,ESAI,Jelaskan beda for dan while!,,,,,,20
+5,D02,PG,Fungsi untuk menghitung panjang list?,len(),max(),sum(),abs(),A,10
+6,D01,PG,tipe data yang digunakan untuk menyimpan bilangan bulat adalah,string,float,integer,boolean,C,10
+7,D01,PG,apa fungsi input() pada python?,menghapus data,menerima masukan dari pengguna,menampilkan hasil program,mengulang program,B,10
+8,D01,ESAI,perulangan yang digunakan untuk mengulang berdasarkan urutan data adalah.....,,,,,,20
+9,D01,PG,perintah python untuk menampilkan teks ke layar adalah,input(),print(),show(),display_text(),B,10
+10,D02,ESAI,Jelaskan apa fungsi variabel dalam Python!,,,,,,20
+11,D02,ESAI,Apa perbedaan antara print() dan input() dalam Python?,,,,,,15
+12,D01,PG,Apa hasil dari kode berikut?print (10+5),105,10,15,5,C,10
+13,D02,ESAI,Mengapa kita perlu menggunakan percabangan if-else dalam Python?,,,,,,10

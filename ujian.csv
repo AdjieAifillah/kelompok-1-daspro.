@@ -1,0 +1,5 @@
+token,id_dosen,nama_ujian,status,soal_ids
+DPUTS01,D01,UTS Dasar Pemrograman,AKTIF,
+DPUTS02,D01,UTS daspro,AKTIF,1;2;3;4;6;7;8;9
+DPUTS03,D01,PENALARAN DASPRO,AKTIF,
+DPUAS01,D02,Dasar pyhton,NONAKTIF,10;11;13

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="CBT-AI: aplikasi ujian berbasis komputer untuk mahasiswa, dosen, dan admin keuangan.">
+  <title>CBT-AI · Ujian Berbasis Komputer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-mhs" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+    <symbol id="i-dsn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></symbol>
+    <symbol id="i-adm" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <header id="hdr">
+    <div class="header-left">
+      <button class="burger" id="btn_burger" onclick="menu()" aria-label="Buka menu" aria-controls="nav" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      <button class="logo" onclick="go('home')" aria-label="CBT-AI, ke beranda"><span class="logo-mark"><svg class="i"><use href="#i-check"/></svg></span>CBT-AI</button>
+    </div>
+    <nav id="nav" aria-label="Navigasi utama"></nav>
+    <div id="bd" onclick="menu(false)"></div>
+    <div class="header-right">
+      <span id="mode_badge" class="mode-badge" role="status">Memuat…</span>
+      <button class="icon-btn" onclick="tema()" aria-label="Ganti tema terang atau gelap" title="Ganti tema"><svg class="i"><use href="#i-tema"/></svg></button>
+    </div>
+  </header>
+
+  <div id="v-home">
+    <div class="hero-wrap">
+      <div class="wrap hero">
+        <div>
+          <span class="badge"><span class="dot"></span>Ujian berbasis komputer untuk kampus</span>
+          <h1>Ujian online yang <span class="grad-text">rapi, cepat dinilai,</span> dan adil</h1>
+          <p class="lead">Dosen menyusun soal dan memberi nilai sendiri. Mahasiswa mengerjakan ujian setelah pembayaran terverifikasi. Semua berjalan di browser, tanpa instalasi.</p>
+          <div class="cta-row">
+            <button class="b grad lg" onclick="go('mhs')">Masuk sebagai mahasiswa</button>
+            <button class="b g lg" onclick="go('dsn')">Masuk sebagai dosen</button>
+          </div>
+          <div class="chips">
+            <span class="chip"><svg class="i"><use href="#i-dsn"/></svg>Soal PG &amp; esai</span>
+            <span class="chip"><svg class="i"><use href="#i-clock"/></svg>Timer otomatis</span>
+            <span class="chip"><svg class="i"><use href="#i-eye"/></svg>Koreksi anonim</span>
+            <span class="chip"><svg class="i"><use href="#i-trophy"/></svg>Papan peringkat</span>
+          </div>
+        </div>
+        <div class="hero-art rv" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-bar"><i></i><i></i><i></i><span>UTS Dasar Pemrograman</span></div>
+            <div class="mock-body">
+              <div class="flex-between" style="margin-bottom:12px"><span class="tag">Soal 1 dari 4</span><span class="timer-box"><span class="timer" style="font-size:1rem">5:56</span></span></div>
+              <p class="mock-q">Fungsi untuk membaca input?</p>
+              <div class="mq-opt"><b>A</b>print()</div>
+              <div class="mq-opt sel"><b>B</b>input()</div>
+              <div class="mq-opt"><b>C</b>len()</div>
+              <div class="mq-opt"><b>D</b>int()</div>
+              <div class="bar"><i style="width:25%"></i></div>
+            </div>
+          </div>
+          <div class="float f1"><span class="ico" style="background:var(--em-s);color:var(--em-d)"><svg class="i"><use href="#i-check"/></svg></span><div>Nilai FINAL<small>dihitung otomatis</small></div></div>
+          <div class="float f2"><span class="ico" style="background:var(--am-s);color:var(--am-d)"><svg class="i"><use href="#i-save"/></svg></span><div>Tersimpan otomatis<small>aman saat koneksi putus</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats rv" id="home_stats" aria-label="Ringkasan data aplikasi">
+        <div class="stat-tile"><b data-count="0" id="st_soal">0</b><span>Soal di bank soal</span></div>
+        <div class="stat-tile"><b data-count="0" id="st_ujian">0</b><span>Ujian aktif</span></div>
+        <div class="stat-tile"><b data-count="0" id="st_peserta">0</b><span>Peserta terdaftar</span></div>
+        <div class="stat-tile"><b data-count="0" id="st_final">0</b><span>Nilai FINAL</span></div>
+      </div>
+    </div>
+
+    <section class="band" id="peran">
+      <div class="wrap">
+        <div class="sec-head rv"><h2>Satu aplikasi, tiga peran</h2><p>Setiap peran punya ruang kerja sendiri dengan alur yang jelas.</p></div>
+        <div class="cards3">
+          <article class="rolecard mhs rv">
+            <div class="e"><svg class="i"><use href="#i-mhs"/></svg></div>
+            <h3>Mahasiswa</h3>
+            <ul><li><svg class="i"><use href="#i-check"/></svg><span>Kirim bukti bayar dan masuk dengan token transaksi</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Kerjakan ujian dengan timer dan simpan otomatis</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Lihat nilai dan pembahasan soal</span></li></ul>
+            <button class="b" onclick="go('mhs')">Buka ruang mahasiswa</button>
+          </article>
+          <article class="rolecard dsn rv">
+            <div class="e"><svg class="i"><use href="#i-dsn"/></svg></div>
+            <h3>Dosen</h3>
+            <ul><li><svg class="i"><use href="#i-check"/></svg><span>Susun soal PG dan esai dengan bobot sendiri</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Buat token ujian dan pilih soalnya</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Koreksi esai anonim dan lihat statistik kelas</span></li></ul>
+            <button class="b" onclick="go('dsn')">Buka ruang dosen</button>
+          </article>
+          <article class="rolecard adm rv">
+            <div class="e"><svg class="i"><use href="#i-adm"/></svg></div>
+            <h3>Admin keuangan</h3>
+            <ul><li><svg class="i"><use href="#i-check"/></svg><span>Daftarkan peserta dan nominal pembayaran</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Setujui atau tolak bukti pembayaran</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Cetak struk dan unduh rekap CSV</span></li></ul>
+            <button class="b" onclick="go('adm')">Buka panel admin</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band t-ind" id="fitur">
+      <div class="wrap feat">
+        <div class="feat-txt rv">
+          <span class="badge">Ruang ujian</span>
+          <h2>Fokus mengerjakan, tanpa takut jawaban hilang</h2>
+          <p>Tampilan soal dibuat seperti lembar jawaban: bersih, mudah dibaca, dan nyaman di ponsel.</p>
+          <ul class="checks"><li><svg class="i"><use href="#i-check"/></svg><span>Navigasi bebas antar nomor soal</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Penanda ragu-ragu untuk soal yang ingin dicek ulang</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Peringatan sisa waktu 5 menit dan 1 menit</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Jawaban dipulihkan otomatis jika halaman tertutup</span></li></ul>
+        </div>
+        <div class="mock rv" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Navigasi soal</span></div>
+          <div class="mock-body">
+            <div class="exam-nav" style="margin:0 0 14px">
+              <span class="qn done" style="display:grid;place-items:center">1</span><span class="qn done flag" style="display:grid;place-items:center">2</span><span class="qn now" style="display:grid;place-items:center">3</span><span class="qn" style="display:grid;place-items:center">4</span><span class="qn" style="display:grid;place-items:center">5</span>
+            </div>
+            <div class="legend" style="margin:0 0 14px"><span class="l-done">Sudah dijawab</span><span class="l-flag">Ragu-ragu</span></div>
+            <p class="mock-q">Struktur perulangan dengan syarat?</p>
+            <div class="mq-opt"><b>A</b>for</div><div class="mq-opt sel"><b>B</b>while</div><div class="mq-opt"><b>C</b>def</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band t-em">
+      <div class="wrap feat rev">
+        <div class="feat-txt rv">
+          <span class="badge em">Penilaian</span>
+          <h2>Koreksi esai anonim, nilai akhir otomatis</h2>
+          <p>Pilihan ganda dinilai seketika. Esai dikoreksi tanpa melihat nama, lalu nilai FINAL dihitung sendiri.</p>
+          <ul class="checks"><li><svg class="i"><use href="#i-check"/></svg><span>Identitas mahasiswa disembunyikan saat koreksi</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Skor dibatasi sesuai bobot soal</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Catatan dosen tampil di hasil mahasiswa</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Status MENUNGGU KOREKSI berubah ke FINAL otomatis</span></li></ul>
+        </div>
+        <div class="mock rv" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Koreksi esai</span></div>
+          <div class="mock-body">
+            <span class="tag">Jawaban anonim #1</span>
+            <p class="mock-q" style="margin-top:10px">Jelaskan beda for dan while!</p>
+            <div class="ans-box">For dipakai saat jumlah perulangan sudah pasti, while berjalan selama syaratnya benar.</div>
+            <div class="score-row"><span class="muted">Skor (0–20)</span><span class="fake-input">18</span><button class="b sm" style="pointer-events:none">Simpan</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band t-am">
+      <div class="wrap feat">
+        <div class="feat-txt rv">
+          <span class="badge am">Pembayaran</span>
+          <h2>Hanya peserta yang sudah lunas yang bisa masuk</h2>
+          <p>Admin memverifikasi bukti bayar dan menerbitkan token transaksi yang menjadi kunci masuk ruang ujian.</p>
+          <ul class="checks"><li><svg class="i"><use href="#i-check"/></svg><span>Status BELUM, MENUNGGU, LUNAS, dan DITOLAK jelas terlihat</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Struk dengan token transaksi bisa dicetak atau disimpan</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Cari peserta berdasarkan NIM atau nama</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Izinkan mengulang ujian bila diperlukan</span></li></ul>
+        </div>
+        <div class="mock rv" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Pembayaran</span></div>
+          <div class="mock-body">
+            <div class="mock-row"><span class="nm"><span class="avatar">AP</span>Ani Puspita</span><span class="tag LUNAS">LUNAS</span></div>
+            <div class="mock-row"><span class="nm"><span class="avatar b2">DM</span>Dimas</span><span class="tag BELUM">BELUM</span></div>
+            <div class="mock-row"><span class="nm"><span class="avatar b3">RS</span>Rani Sari</span><span class="tag MENUNGGU">MENUNGGU</span></div>
+            <div class="mock-row"><span class="nm"><span class="avatar b4">BT</span>Budi Tama</span><span class="tag DITOLAK">DITOLAK</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band t-sky">
+      <div class="wrap feat rev">
+        <div class="feat-txt rv">
+          <span class="badge sky">Statistik</span>
+          <h2>Lihat hasil kelas dalam sekali pandang</h2>
+          <p>Rata-rata, nilai tertinggi dan terendah, sebaran predikat, serta papan peringkat dengan nama tersamarkan.</p>
+          <ul class="checks"><li><svg class="i"><use href="#i-check"/></svg><span>Sebaran predikat berbentuk grafik batang</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Papan peringkat tiga teratas</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Ekspor rekap nilai ke CSV</span></li></ul>
+        </div>
+        <div class="mock rv" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Statistik kelas</span></div>
+          <div class="mock-body">
+            <div class="dist"><span>Sangat Baik</span><div class="track"><i style="width:62%"></i></div><b>5</b></div>
+            <div class="dist"><span>Baik</span><div class="track"><i style="width:100%"></i></div><b>8</b></div>
+            <div class="dist"><span>Cukup</span><div class="track"><i style="width:37%"></i></div><b>3</b></div>
+            <div class="dist"><span>Perlu Perbaikan</span><div class="track"><i style="width:12%"></i></div><b>1</b></div>
+            <div class="rank" style="margin-top:8px"><span class="pos">1</span><span>B***</span><b style="margin-left:auto">96.00</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cara">
+      <div class="wrap">
+        <div class="sec-head rv"><h2>Cara kerja</h2><p>Empat langkah dari pendaftaran sampai nilai keluar.</p></div>
+        <div class="timeline">
+          <div class="tstep rv"><div class="num">1</div><h3>Admin</h3><p>Mendaftarkan peserta dan memverifikasi pembayaran.</p></div>
+          <div class="tstep rv"><div class="num">2</div><h3>Dosen</h3><p>Menyusun soal PG dan esai, lalu membuat token ujian.</p></div>
+          <div class="tstep rv"><div class="num">3</div><h3>Mahasiswa</h3><p>Konfirmasi bayar, masukkan token, kerjakan ujian.</p></div>
+          <div class="tstep rv"><div class="num">4</div><h3>Nilai</h3><p>Dosen koreksi esai, nilai FINAL muncul otomatis.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band t-ind" id="coba">
+      <div class="wrap">
+        <div class="sec-head rv"><h2>Coba sekarang dengan akun uji</h2><p>Data fiktif. Pembayaran hanya simulasi. Klik tombol untuk membuka halaman dengan kolom terisi.</p></div>
+        <div class="demo-grid">
+          <div class="demo dsn rv"><h3>Dosen</h3><dl><div><dt>ID:</dt> <dd><code>D01</code></dd></div><div><dt>PIN:</dt> <dd><code>4821</code></dd></div><div class="muted">Atau D02 / 7390</div></dl><button class="b sm" onclick="isiDemo('dsn')">Buka &amp; isi otomatis</button></div>
+          <div class="demo adm rv"><h3>Admin keuangan</h3><dl><div><dt>PIN:</dt> <dd><code>9999</code></dd></div></dl><button class="b sm" onclick="isiDemo('adm')">Buka &amp; isi otomatis</button></div>
+          <div class="demo mhs rv"><h3>Mahasiswa (LUNAS)</h3><dl><div><dt>NIM:</dt> <dd><code>6725301045</code></dd></div><div><dt>Token transaksi:</dt> <dd><code id="demo_tx">-</code></dd></div></dl><button class="b sm" onclick="isiDemo('mhs')">Buka &amp; isi otomatis</button></div>
+          <div class="demo tok rv"><h3>Token ujian aktif</h3><dl><div><dt>Token:</dt> <dd><code>DPUTS01</code></dd></div><div class="muted">Dipakai setelah masuk sebagai mahasiswa.</div></dl></div>
+        </div>
+        <p class="muted" id="home_info" style="text-align:center;margin-top:16px;font-size:.88rem">NIM <code>6725301050</code> berstatus BELUM bayar, cocok untuk mencoba alur kirim bukti.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="sec-head rv"><h2>Pertanyaan umum</h2></div>
+        <div class="faq rv">
+          <details><summary>Apakah pembayarannya asli?</summary><p>Tidak. Pembayaran hanya simulasi untuk menunjukkan alur: bukti dikirim, admin memverifikasi, lalu token transaksi diterbitkan.</p></details>
+          <details><summary>Bagaimana jika koneksi atau browser tertutup saat ujian?</summary><p>Jawaban dan posisi soal tersimpan otomatis di browser. Buka lagi halaman ini di perangkat yang sama dan ujian dipulihkan sampai waktu habis.</p></details>
+          <details><summary>Apa bedanya mode CSV Server dan Browser Local?</summary><p>CSV Server terhubung ke backend Python dan berbagi berkas CSV dengan versi konsol. Browser Local dipakai saat situs dibuka sebagai berkas statis, dan data disimpan di browser Anda saja. Lencana di pojok atas menunjukkan mode yang aktif.</p></details>
+          <details><summary>Kapan nilai esai muncul?</summary><p>Setelah dosen menilai semua esai milik peserta tersebut. Sebelum itu, mahasiswa melihat skor pilihan ganda sementara dengan status MENUNGGU KOREKSI.</p></details>
+          <details><summary>Bagaimana cara men-deploy?</summary><p>Jalankan <code>python server.py</code> untuk mode lengkap, atau unggah folder ke hosting statis seperti Netlify atau GitHub Pages untuk mode Browser Local.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-band rv">
+          <h2>Siap mengadakan ujian berikutnya?</h2>
+          <p>Mulai dari menyusun soal atau coba langsung dengan akun uji.</p>
+          <div class="cta-row">
+            <button class="b white lg" onclick="go('dsn')">Mulai sebagai dosen</button>
+            <button class="b glass lg" onclick="scrollToId('coba')">Lihat akun uji</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main id="main" tabindex="-1" class="hide">
+    <!-- MAHASISWA -->
+    <section id="v-mhs" class="hide">
+      <div id="m_gate">
+        <div class="pagehead"><div class="e"><svg class="i"><use href="#i-mhs"/></svg></div><div><h1>Ruang mahasiswa</h1><p>Masuk dengan token transaksi dari struk admin keuangan.</p></div></div>
+        <form class="card" onsubmit="event.preventDefault();mMasuk()">
+          <h3>Masuk ruang ujian</h3>
+          <div class="form-row">
+            <div class="field"><label for="m_gnim">NIM</label><input id="m_gnim" placeholder="10 digit angka" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+            <div class="field"><label for="m_gtx">Token transaksi</label><input id="m_gtx" placeholder="Contoh: TX-1AB2CD3" autocomplete="off" autocapitalize="characters"></div>
+            <button class="b" id="m_btn_masuk" type="submit">Masuk</button>
+          </div>
+        </form>
+        <form class="card" onsubmit="event.preventDefault();mKonfirmasi()">
+          <h3>Belum bayar? Kirim bukti pembayaran</h3>
+          <p class="muted" style="margin:0">Gunakan kode bukti fiktif (simulasi), misalnya <code>TRX-0002</code>.</p>
+          <div class="form-row">
+            <div class="field"><label for="m_knim">NIM</label><input id="m_knim" placeholder="10 digit angka" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+            <div class="field"><label for="m_kode">Kode bukti</label><input id="m_kode" placeholder="Contoh: TRX-0002" autocomplete="off" autocapitalize="characters"></div>
+            <button class="b g" type="submit">Kirim bukti</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="m_awal" class="hide">
+        <form class="card" onsubmit="event.preventDefault();mMulai()">
+          <div class="flex-between">
+            <h3 style="margin:0">Mulai ujian</h3>
+            <button class="b g sm" type="button" onclick="mKeluar()">Keluar</button>
+          </div>
+          <p id="m_sapa" class="muted" style="margin:6px 0 0"></p>
+          <div class="form-row">
+            <div class="field"><label for="m_unim">NIM</label><input id="m_unim" placeholder="NIM" inputmode="numeric"></div>
+            <div class="field"><label for="m_tok">Token ujian</label><input id="m_tok" placeholder="Dari dosen, mis. DPUTS01" autocomplete="off" autocapitalize="characters"></div>
+            <button class="b" id="m_btn_mulai" type="submit">Mulai ujian</button>
+          </div>
+        </form>
+        <form class="card" onsubmit="event.preventDefault();mNilai()">
+          <h3>Lihat nilai</h3>
+          <div class="form-row">
+            <div class="field"><label for="m_nnim">NIM</label><input id="m_nnim" placeholder="NIM" inputmode="numeric"></div>
+            <button class="b" type="submit">Lihat nilai</button>
+            <button class="b g" type="button" onclick="mRev()">Pembahasan</button>
+          </div>
+          <div id="m_hasil" aria-live="polite"></div>
+          <div id="m_rev"></div>
+        </form>
+      </div>
+
+      <div id="m_ujian" class="hide">
+        <div class="card examtop">
+          <div class="exam-head">
+            <h2 id="m_judul"></h2>
+            <div class="timer-box" id="m_timerbox" role="timer" aria-label="Sisa waktu"><span class="timer" id="m_sisa">0:00</span></div>
+          </div>
+          <div id="m_cnt" class="muted" style="margin-top:6px;font-size:.9rem"></div>
+          <div class="bar"><i id="m_bar"></i></div>
+          <div id="m_nav" class="exam-nav" role="group" aria-label="Nomor soal"></div>
+          <div class="legend"><span class="l-done">Sudah dijawab</span><span class="l-flag">Ragu-ragu</span></div>
+        </div>
+        <div id="m_soal"></div>
+        <div class="exam-actions">
+          <button class="b g" id="m_prev" onclick="goQ(sesi.cur-1)">‹ Sebelumnya</button>
+          <button class="b g" id="m_flag" onclick="toggleFlag()" aria-pressed="false">Tandai ragu-ragu</button>
+          <button class="b g" id="m_next" onclick="goQ(sesi.cur+1)">Berikutnya ›</button>
+          <span class="spacer"></span>
+          <button class="b" onclick="mKumpul()">Kumpulkan jawaban</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOSEN -->
+    <section id="v-dsn" class="hide">
+      <form id="d_login" class="card auth-card" onsubmit="event.preventDefault();dLogin()">
+        <div class="auth-ico"><svg class="i"><use href="#i-dsn"/></svg></div>
+        <h3>Login dosen</h3>
+        <div class="form-row">
+          <div class="field" style="flex-basis:100%"><label for="d_id">ID dosen</label><input id="d_id" placeholder="Contoh: D01" autocomplete="username" autocapitalize="characters"></div>
+          <div class="field" style="flex-basis:100%"><label for="d_pin">PIN</label><input id="d_pin" type="password" placeholder="PIN" inputmode="numeric" autocomplete="current-password"></div>
+          <button class="b" id="d_btn" type="submit">Masuk</button>
+        </div>
+      </form>
+
+      <div id="d_app" class="hide">
+        <div class="flex-between" style="margin-bottom:14px">
+          <h1 id="d_sapa" class="page-title" style="margin:0"></h1>
+          <button class="b g sm" onclick="dLogout()">Keluar</button>
+        </div>
+        <div class="tabs" id="d_tabs" role="tablist"></div>
+
+        <div id="d_p_soal">
+          <form class="card" onsubmit="event.preventDefault();dSimpan()">
+            <h3 id="d_form">Tambah soal</h3>
+            <div class="form-row">
+              <div class="field" style="flex:0 1 160px"><label for="d_jenis">Jenis soal</label>
+                <select id="d_jenis" onchange="dToggleJenis()">
+                  <option value="PG">Pilihan ganda</option>
+                  <option value="ESAI">Esai</option>
+                </select></div>
+              <div class="field" style="flex:0 1 160px"><label for="d_bobot">Bobot</label><input id="d_bobot" class="w-sm" placeholder="1–100" inputmode="numeric"></div>
+            </div>
+            <div class="field" style="margin-top:12px"><label for="d_tanya">Pertanyaan</label><textarea id="d_tanya" placeholder="Tulis pertanyaan"></textarea></div>
+            <div id="d_pg">
+              <div class="form-row">
+                <div class="field"><label for="d_oa">Opsi A</label><input id="d_oa"></div>
+                <div class="field"><label for="d_ob">Opsi B</label><input id="d_ob"></div>
+                <div class="field"><label for="d_oc">Opsi C</label><input id="d_oc"></div>
+                <div class="field"><label for="d_od">Opsi D</label><input id="d_od"></div>
+                <div class="field" style="flex:0 1 160px"><label for="d_kunci">Kunci jawaban</label>
+                  <select id="d_kunci"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:14px;margin-bottom:0">
+              <button class="b" type="submit">Simpan soal</button>
+              <button class="b g hide" id="d_batal_ubah" type="button" onclick="dBatalUbah()">Batal ubah</button>
+            </div>
+          </form>
+          <div class="toolbar">
+            <input id="d_cari" type="search" placeholder="Cari soal…" aria-label="Cari soal" oninput="dSoal()">
+            <select id="d_fjenis" aria-label="Filter jenis soal" onchange="dSoal()">
+              <option value="">Semua jenis</option><option value="PG">Pilihan ganda</option><option value="ESAI">Esai</option>
+            </select>
+          </div>
+          <div id="d_daftar"></div>
+        </div>
+
+        <div id="d_p_token" class="hide">
+          <form class="card" onsubmit="event.preventDefault();dBuatToken()">
+            <h3>Buat ujian baru</h3>
+            <div class="btn-row" style="margin:8px 0 0">
+              <button class="b g sm" type="button" onclick="dPilihSemua(true)">Pilih semua</button>
+              <button class="b g sm" type="button" onclick="dPilihSemua(false)">Kosongkan</button>
+            </div>
+            <div id="d_pilih"></div>
+            <div class="form-row">
+              <div class="field"><label for="d_tk">Token ujian</label><input id="d_tk" placeholder="6–10 huruf/angka" maxlength="10" autocomplete="off" autocapitalize="characters"></div>
+              <div class="field"><label for="d_tn">Nama ujian</label><input id="d_tn" placeholder="Contoh: UTS Dasar Pemrograman"></div>
+              <button class="b" type="submit">Buat ujian &amp; token</button>
+            </div>
+          </form>
+          <div class="card scroll">
+            <table id="d_utab" class="stack"></table>
+          </div>
+        </div>
+
+        <div id="d_p_koreksi" class="hide">
+          <div id="d_kor"></div>
+        </div>
+
+        <div id="d_p_stat" class="hide">
+          <div id="d_stat"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="v-adm" class="hide">
+      <form id="a_login" class="card auth-card" onsubmit="event.preventDefault();aLogin()">
+        <div class="auth-ico"><svg class="i"><use href="#i-adm"/></svg></div>
+        <h3>Login admin keuangan</h3>
+        <div class="form-row">
+          <div class="field" style="flex-basis:100%"><label for="a_pin">PIN admin</label><input id="a_pin" type="password" placeholder="PIN" inputmode="numeric" autocomplete="current-password"></div>
+          <button class="b" id="a_btn" type="submit">Masuk</button>
+        </div>
+      </form>
+
+      <div id="a_app" class="hide">
+        <div class="flex-between" style="margin-bottom:14px">
+          <h1 class="page-title" style="margin:0">Panel admin keuangan</h1>
+          <button class="b g sm" onclick="aLogout()">Keluar</button>
+        </div>
+        <div class="grid" id="a_sum"></div>
+        <br>
+        <form class="card" onsubmit="event.preventDefault();aDaftar()">
+          <h3>Daftarkan peserta</h3>
+          <div class="form-row">
+            <div class="field"><label for="a_nim">NIM</label><input id="a_nim" placeholder="10 digit angka" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+            <div class="field"><label for="a_nama">Nama lengkap</label><input id="a_nama" placeholder="Nama peserta" autocomplete="off"></div>
+            <div class="field" style="flex:0 1 150px"><label for="a_nom">Nominal (Rp)</label><input id="a_nom" class="w-sm" placeholder="50000" inputmode="numeric"></div>
+            <button class="b" type="submit">Daftarkan</button>
+          </div>
+        </form>
+
+        <h2 class="steps-title" style="text-align:left;margin-top:8px;font-size:1.1rem">Menunggu verifikasi</h2>
+        <div id="a_wait"></div>
+
+        <div class="card scroll">
+          <h3>Semua pembayaran</h3>
+          <div class="toolbar">
+            <input id="a_cari" type="search" placeholder="Cari NIM atau nama…" aria-label="Cari peserta" oninput="aTampil()">
+            <select id="a_fstat" aria-label="Filter status" onchange="aTampil()">
+              <option value="">Semua status</option><option>BELUM</option><option>MENUNGGU</option><option>LUNAS</option><option>DITOLAK</option>
+            </select>
+          </div>
+          <table id="a_tab" class="stack"></table>
+          <div class="btn-row" style="margin-top:14px;margin-bottom:0">
+            <button class="b g sm" onclick="unduh('bayar')">Unduh pembayaran.csv</button>
+            <button class="b g sm" onclick="unduh('rekap')">Unduh rekap_nilai.csv</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <span class="logo" style="cursor:default"><span class="logo-mark"><svg class="i"><use href="#i-check"/></svg></span>CBT-AI</span>
+          <p>Aplikasi ujian berbasis komputer untuk mahasiswa, dosen, dan admin keuangan.</p>
+        </div>
+        <div><h4>Ruang kerja</h4><ul><li><button class="lnk" onclick="go('mhs')">Mahasiswa</button></li><li><button class="lnk" onclick="go('dsn')">Dosen</button></li><li><button class="lnk" onclick="go('adm')">Admin keuangan</button></li></ul></div>
+        <div><h4>Fitur</h4><ul><li><button class="lnk" onclick="go('home');scrollToId('fitur')">Ruang ujian</button></li><li><button class="lnk" onclick="go('home');scrollToId('cara')">Cara kerja</button></li><li><button class="lnk" onclick="go('home');scrollToId('coba')">Akun uji</button></li></ul></div>
+        <div><h4>Bantuan</h4><ul><li><button class="lnk" onclick="go('home');scrollToId('faq')">Pertanyaan umum</button></li></ul></div>
+      </div>
+      <div class="copy"><span>© 2026 CBT-AI. Data dan pembayaran bersifat simulasi.</span><span>Dibuat dengan HTML, CSS, JavaScript, dan Python.</span></div>
+    </div>
+  </footer>
+
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="hide" role="dialog" aria-modal="true" aria-labelledby="mdMsg">
+    <div class="box">
+      <div id="mdMsg"></div>
+      <div class="modal-actions">
+        <button class="b g" id="mdNo">Batal</button>
+        <button class="b" id="mdOk">Ya</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/mahasiswa.js"></script>
+  <script src="../js/dosen.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
